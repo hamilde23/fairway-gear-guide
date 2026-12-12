@@ -876,3 +876,5 @@ tbody tr:nth-child(even){
 #bag button:not([type]){background:var(--green);color:white}
 @media(max-width:800px){.cover{grid-template-columns:1fr}.cover img{height:auto}.shortcuts{grid-template-columns:1fr 1fr}.shortcuts a{font-size:14px;padding:14px 0}.shortcuts small{display:none}.cover h1 br{display:none}.lab .pair:has(select){grid-template-columns:1fr;gap:0}.nav-note{display:none}}
 @media(max-width:700px){.cover h1{font-size:clamp(36px,10vw,56px)}.lab section{overflow-wrap:anywhere}.lab button{font-size:14px;padding:10px 14px}.lab h1{font-size:3rem}}
+.pitch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:22px auto 0;padding:12px 16px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#f3f6eb}.pitch span{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#456456}.pitch a{font-weight:600}.lab section .pitch{border:0}.lab #packages{padding-top:24px}
+@media(min-width:701px) and (max-width:1000px){.primary-nav{gap:1.2rem}.nav-note{display:none}}

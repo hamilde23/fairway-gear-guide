@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const pages=['gear-lab/index.html','index.html','about.html','404.html','gear-reviews/index.html','course-reviews/index.html',...readdirSync(resolve(root,'posts')).filter(p=>p.endsWith('.html')).map(p=>'posts/'+p)];
+const pages=['advertise/index.html','gear-lab/index.html','index.html','about.html','404.html','gear-reviews/index.html','course-reviews/index.html',...readdirSync(resolve(root,'posts')).filter(p=>p.endsWith('.html')).map(p=>'posts/'+p)];
 const idsByFile=new Map();
 let links=0;
 for(const file of pages){
