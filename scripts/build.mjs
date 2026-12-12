@@ -33,6 +33,7 @@ for(const a of articles){
 const url = a => `/posts/${a.id}.html`;
 const groupUrl = a => a.category === 'Gear' ? '/gear-reviews/' : '/course-reviews/';
 function save(path, text) { const dest=resolve(root,path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,text); }
+save('css/fairway-202612.css',readFileSync(resolve(root,'css/style.css'),'utf8'));
 function head(title, description, path, structured) {
  const a=articles.find(item=>url(item)===path);
  const socialImage=origin+'/images/'+(a?.image||'FullSizeRender.jpeg');
@@ -51,7 +52,7 @@ function head(title, description, path, structured) {
 <title>${esc(title)} | Fairway Gear Guide</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${origin}${path}">
 <meta property="og:type" content="${a?'article':'website'}"><meta property="og:site_name" content="Fairway Gear Guide"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${path}"><meta property="og:image" content="${socialImage}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@fwgearguide">
 ${path!=='/404.html'?'<meta name="robots" content="index,follow,max-image-preview:large">':''}
-<meta name="theme-color" content="#073d32"><link rel="stylesheet" href="/css/style.css"><script src="/js/site.js" defer></script><script src="/js/seo-events.js" defer></script>
+<meta name="theme-color" content="#073d32"><link rel="stylesheet" href="/css/fairway-202612.css"><script src="/js/site.js" defer></script><script src="/js/seo-events.js" defer></script>
 ${path==='/404.html'?'<meta name="robots" content="noindex">':''}
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPG4PGB0D3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YPG4PGB0D3');</script>
