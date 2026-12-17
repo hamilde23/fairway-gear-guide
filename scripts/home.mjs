@@ -19,7 +19,7 @@ export const homeCourseFeature = `<section class="home-course-feature wrap" aria
   <div>
     <p class="eyebrow">Beyond the bag</p>
     <h2 id="home-course-title">Find your next tee time.</h2>
-    <p>Compare courses around Spokane and the Palouse, from city fairways to a quick nine in Colfax. Or play three holes right here.</p>
+    <p>Compare courses around Spokane and the Palouse, from city fairways to a quick nine in Colfax. Or tee up Colfax’s opening hole in 3D.</p>
     <div class="home-actions"><a class="button" href="/course-reviews/">Explore Northwest courses <span aria-hidden="true">→</span></a><a class="home-text-link" href="/games/colfax-golf/">Play Colfax Hole 1 in 3D <span aria-hidden="true">→</span></a></div>
   </div>
 </section>`;
