@@ -30,6 +30,6 @@ Do not relabel 2025 research as a current-year review. Publish measured testing 
 
 Production is served from `main`. The owner authorized publishing the September 28, 2026 editorial refresh. Original assets are retained; unused large images are not requested by the redesigned pages.
 
-## Colfax Golf Arcade
+## Colfax Hole 1 in 3D
 
-The standalone browser game lives in `games/colfax-golf/`. Its HTML, CSS and JavaScript are served directly by GitHub Pages; the shared build adds navigation and a sitemap entry without overwriting the game. Course sources and approximation notes are accessible within the game. Round progress is saved in device-local browser storage.
+The standalone browser game lives at the existing `/games/colfax-golf/` URL. It uses vendored Three.js (see its MIT license) and requires WebGL 2. Best score is stored on the device. Course notes explain the approximations. Old Daily 3 links open the playable first hole with a short notice; the original arcade is retained in Git history.

@@ -56,6 +56,21 @@ assert.doesNotMatch(sitemap, /\/advertise\//);
 for(const [,value] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)){
  const path=new URL(value).pathname;assert.ok(existsSync(resolve(root,path==='/'?'index.html':path.slice(1)+(path.endsWith('/')?'index.html':''))));
 }
+// Keep the original public Colfax route, replacing the arcade and every menu/CTA.
+const gamePath='games/colfax-golf/';
+const game=readFileSync(resolve(root,gamePath,'index.html'),'utf8');
+assert.match(game, /Play Colfax Hole 1 in 3D/);
+assert.match(game, /id="legacyNotice"[^>]*hidden/);
+assert.match(game, /id="landingInfo"/);
+assert.doesNotMatch(game, /noindex|PRIVATE PLAYTEST|chatgpt\.site/);
+for (const ref of game.matchAll(/(?:href|src)="(\/games\/colfax-golf\/[^"]+)"/g)) {
+ assert.ok(existsSync(resolve(root,ref[1].slice(1))),ref[1]);
+}
+const gameJS=readFileSync(resolve(root,gamePath,'sim-game.js'),'utf8');
+assert.match(gameJS, /perfectShotPreview/);
+assert.match(gameJS, /get\('mode'\)!=='daily3'/);
+assert.ok(existsSync(resolve(root,gamePath,'vendor/THREE-LICENSE.txt')));
+for (const file of pages) assert.doesNotMatch(readFileSync(resolve(root,file),'utf8'), /Colfax Golf Arcade|mode=daily3/);
 // Exercise mobile navigation logic without installing browser dependencies.
 const events={},navEvents={},docEvents={};let expanded='false',focused=false;
 const classes=new Set();

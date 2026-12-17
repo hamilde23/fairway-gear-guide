@@ -1,6 +1,32 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colfax Golf Arcade | Fairway Gear Guide</title><meta name="description" content="Play nine holes inspired by Colfax, Washington. Free arcade golf with daily challenges, practice and two-player golf on one device."><link rel="canonical" href="https://www.fairwaygearguide.com/games/colfax-golf/"><link rel="stylesheet" href="links.css"></head>
-<body><header><a href="/">← Fairway Gear Guide</a><strong>COLFAX <i>Golf Arcade</i></strong><nav><button id="menu">Modes</button><button id="map">Map</button><button id="card">Scorecard</button><button id="help">Help</button><button id="sound">Sound off</button></nav></header>
-<main><div class="hud"><div><small id="mode"></small><b id="hole"></b></div><div><small id="player"></small><b id="score"></b></div><div><small>WIND</small><b id="wind"></b></div><div><small id="lie"></small><b id="distance"></b></div></div>
-<div class="field"><canvas aria-label="Golf hole. Tap to choose direction and distance, or use arrow keys." id="course"></canvas><button id="zoom">Full hole</button><button id="pin">Aim at pin</button><div role="status" id="note"></div></div>
-<div class="controls"><label>Club<select id="club"></select></label><label>Shape<select id="shape"><option value="0">Straight</option><option value="-1">Draw</option><option value="1">Fade</option></select></label><div class="power"><label for="power" id="carry"></label><input type="range" id="power" min="1" max="100"><div class="meter"><span id="needle"></span></div></div><button id="swing">Swing</button></div></main>
-<dialog id="panel"><div id="body"></div><button id="close">Back to play</button></dialog><script src="course.js?v=3"></script><script src="links.js?v=4"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="canonical" href="https://www.fairwaygearguide.com/games/colfax-golf/"><meta name="theme-color" content="#12251d"><meta name="description" content="Play Colfax Hole 1 in 3D, a free browser golf game from Fairway Gear Guide. Plan your carry, time your swing, and putt out on the opening par 4."><title>Play Colfax Hole 1 in 3D | Fairway Gear Guide</title><meta property="og:type" content="website"><meta property="og:title" content="Play Colfax Hole 1 in 3D"><meta property="og:description" content="Take on Colfax’s 366-yard opening par 4 in a free 3D browser game."><link rel="stylesheet" href="/games/colfax-golf/sim.css"></head>
+<body><div class="shell">
+<header><div><div class="kicker">THE PALOUSE SERIES</div><h1>Colfax <span>·</span> Hole One</h1></div><button id="help" class="quiet">How to play</button></header>
+<main id="main">
+<p id="legacyNotice" class="legacy-note" hidden>Daily 3 has been replaced by Colfax Hole 1 in 3D. Play the opening par 4 below.</p>
+<section class="stage" aria-label="Three-dimensional golf course">
+<div id="view"></div><div class="top">
+<div class="plate"><span class="kicker">WHITE TEES</span><strong>Par 4 <b>·</b> 366 yd</strong><small id="score">Stroke 1 · Tee</small></div>
+<div class="right"><div class="plate wind"><span>WIND</span> <strong>7 mph ↘</strong></div><button id="mapBtn" class="map" aria-label="Toggle overhead camera" aria-pressed="false"><canvas id="map" width="112" height="144"></canvas><span>OVERVIEW</span></button></div>
+</div>
+<div id="banner"><span class="kicker" id="bannerTag">ON THE TEE</span><strong id="bannerMain">Find the fairway.</strong><small id="bannerSub">Aim up the left bend for an open look at the green.</small></div>
+<div id="landingInfo" class="landing-info" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><div><span id="landingTitle"></span><strong id="landingDistance"></strong></div></div>
+<div id="ready" class="ready" hidden>3D requires a browser with WebGL 2. Try opening the game in an up-to-date version of Safari or Chrome.</div>
+<div class="reticle" aria-hidden="true">+</div>
+</section>
+<section class="panel" aria-label="Shot controls">
+<div class="shot-top"><div class="yard"><strong id="distance">366</strong><span id="unit">yd to pin</span></div><div class="pickers">
+<label><span>Club</span><select id="club" aria-label="Club"></select></label>
+<label><span>Shot</span><select id="type" aria-label="Shot type"><option>Normal</option><option>Punch</option><option>Chip</option></select></label>
+</div></div>
+<div class="controls"><div class="tune">
+<div class="aim"><button id="left" aria-label="Aim left">−</button><button id="target">Aim at pin</button><button id="right" aria-label="Aim right">+</button></div>
+<label class="power"><span>Power <b id="percent">100%</b></span><input id="power" type="range" min="3" max="100" step="1" value="100"></label></div>
+<div class="swingWrap"><div id="meter" class="meter" aria-hidden="true"><i></i></div><button id="swing">Start swing</button><small id="swingHint">Tap twice for timing</small></div></div>
+<div class="bottom"><span id="readout" role="status" aria-live="polite">Drag the course to aim, or use − and +.</span><button class="quiet" id="restart">Restart</button></div>
+</section></main>
+<footer><span>COLFAX, WASHINGTON <b>·</b> <a href="/">Fairway Gear Guide</a></span><button id="credits" class="quiet">Course notes</button></footer>
+</div>
+<dialog id="dialog"><div class="dinner"><div class="kicker" id="dialogKicker">COLFAX · HOLE ONE</div><h2 id="dialogTitle"></h2><div id="dialogBody"></div><button id="dialogClose" class="primary">Back to the hole</button></div></dialog>
+<noscript>The course requires JavaScript and WebGL 2.</noscript><script type="module" src="/games/colfax-golf/sim-game.js"></script>
+</body></html>
