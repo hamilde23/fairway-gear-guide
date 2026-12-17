@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const pages=['advertise/index.html','gear-lab/index.html','index.html','about.html','404.html','gear-reviews/index.html','course-reviews/index.html',...readdirSync(resolve(root,'posts')).filter(p=>p.endsWith('.html')).map(p=>'posts/'+p)];
+const pages=['gear-lab/index.html','index.html','about.html','404.html','gear-reviews/index.html','course-reviews/index.html',...readdirSync(resolve(root,'posts')).filter(p=>p.endsWith('.html')).map(p=>'posts/'+p)];
 const idsByFile=new Map();
 let links=0;
 for(const file of pages){
@@ -40,7 +40,19 @@ for(const file of pages){
    links++;
  }
 }
+// Sponsorship rates and the public PDF must not ship; bookmarks go to About.
+const redirect=readFileSync(resolve(root,'advertise/index.html'),'utf8');
+assert.match(redirect, /name="robots" content="noindex,follow"/);
+assert.match(redirect, /http-equiv="refresh" content="0;url=\/about\.html#partnerships"/);
+assert.ok(idsByFile.get('about.html').has('partnerships'));
+assert.match(readFileSync(resolve(root,'about.html'),'utf8'), /href="mailto:[^"]+\?subject=Fairway%20Gear%20Guide%20media%20kit%20request"/);
+assert.ok(!existsSync(resolve(root,'Fairway-Gear-Guide-Media-Kit.pdf')));
+for (const file of pages) {
+ const html=readFileSync(resolve(root,file),'utf8');
+ assert.doesNotMatch(html, /href="\/advertise\/|Introductory rates|Fairway-Gear-Guide-Media-Kit\.pdf/i);
+}
 const sitemap=readFileSync(resolve(root,'sitemap.xml'),'utf8');
+assert.doesNotMatch(sitemap, /\/advertise\//);
 for(const [,value] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)){
  const path=new URL(value).pathname;assert.ok(existsSync(resolve(root,path==='/'?'index.html':path.slice(1)+(path.endsWith('/')?'index.html':''))));
 }
