@@ -31,7 +31,7 @@ function ball(){const a=el('flight').selectedIndex,b=el('feel').selectedIndex;el
 const money=v=>'$'+v.toFixed(2)
 function price(){const a=el('regular').valueAsNumber,b=el('offer').valueAsNumber;el('saving').textContent=a>0&&b>=0?money(Math.abs(a-b))+' ('+(100*Math.abs(a-b)/a).toFixed(1)+'%) '+(a>=b?'off':'above')+' regular price.':'Enter both prices with a positive regular price.'}
 function model(){const [a,b,url]=[[649.99,449.99,'https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max.html'],[599,399,'https://www.cobragolf.com/products/optm-x-driver'],[599.99,449.99,'https://www.taylormadegolf.com/drivers/'],['','','']][el('model').selectedIndex];el('regular').value=a;el('offer').value=b;el('source').hidden=!url;el('source').href=url;price()}
-for(const id of ['first','second'])['Indian Canyon','Downriver','Esmeralda','Qualchan','Latah Creek','MeadowWood','Liberty Lake'].forEach((n,i)=>el(id).add(new Option(n,i<4?57:52)))
+for(const id of ['first','second'])['Indian Canyon','Downriver','Esmeralda','Qualchan','Latah Creek','MeadowWood','Liberty Lake'].forEach((n,i)=>el(id).add(new Option(n,i<4?60:54)))
 el('second').selectedIndex=4
 function cost(){const n=el('players').valueAsNumber,a=n*el('first').value,b=n*el('second').value;el('cost').textContent=Number.isInteger(n)&&n>=1&&n<=100?'A · '+money(a)+' / B · '+money(b)+' / Difference · '+money(Math.abs(a-b)):'Enter 1–100 golfers.'}
 for(const [fn,ids] of [[ball,['flight','feel']],[model,['model']],[price,['regular','offer']],[cost,['first','second','players']]]){ids.forEach(id=>el(id).oninput=fn);fn()}

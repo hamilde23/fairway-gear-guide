@@ -1,0 +1,32 @@
+.home-cover{grid-template-columns:44% 56%}
+.home-cover h1{font-size:clamp(44px,4.65vw,65px);letter-spacing:-.045em;max-width:none;margin-block:0 17px}
+.home-cover h1 em{display:block}
+.home-cover .eyebrow{margin-bottom:16px}
+.home-hero-photo,.home-course-feature figure{position:relative;margin:0;overflow:hidden;background:#c6d3ba}
+.home-hero-photo img,.home-course-feature img{display:block;width:100%;height:100%;object-fit:cover}
+.home-hero-photo img{position:absolute;inset:0;object-position:42% 64%}
+.home-hero-photo figcaption,.home-course-feature figcaption{position:absolute;bottom:12px;left:12px;max-width:calc(100% - 24px);padding:6px 10px;border-radius:5px;background:#10281f;color:#fff;font-size:.76rem;line-height:1.35}
+.home-hero-photo figcaption span,.home-course-feature figcaption span{padding-inline:3px;color:#f4dc72}
+.home-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:24px}
+.home-actions .button{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.home-text-link{font-size:.9rem;font-weight:700;text-underline-offset:4px;text-decoration:underline}
+.home-cover .home-text-link{color:#fff5bd}
+.home-course-feature{display:grid;grid-template-columns:1.04fr 1fr;margin-block:34px 16px;align-items:stretch}
+.home-course-feature figure{border-radius:14px 0 0 14px;min-height:300px}
+.home-course-feature img{position:absolute;inset:0;object-position:50% 68%}
+.home-course-feature>div{border:1px solid #dae2d6;background:#eef3e8;border-radius:0 14px 14px 0;padding:clamp(25px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.home-course-feature h2{font-size:clamp(32px,4vw,55px);line-height:1;letter-spacing:-.034em;margin:7px 0 13px}
+.home-course-feature p:not(.eyebrow){margin:0;max-width:46ch}
+.home-course-feature .button{background:#073d32;color:#fff;border-radius:50px;padding:10px 15px;font-size:.88rem}
+.home-course-feature .button:hover{background:#125445}
+.home-course-feature .home-text-link{color:#073d32}
+@media(max-width:760px){
+  .home-cover,.home-course-feature{grid-template-columns:1fr}
+  .home-cover h1{font-size:clamp(40px,10vw,62px)}
+  .home-cover>div{padding:25px 21px}
+  .home-cover .home-actions{margin-top:17px}
+  .home-hero-photo{order:-1;aspect-ratio:16/10}
+  .home-hero-photo img{height:100%;object-position:40% 66%}
+  .home-course-feature figure{min-height:0;aspect-ratio:16/10;border-radius:14px 14px 0 0}
+  .home-course-feature>div{border-radius:0 0 14px 14px}
+}

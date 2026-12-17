@@ -228,4 +228,8 @@ document.addEventListener('keydown',e=>{
  update()
 })
 new ResizeObserver(()=>draw()).observe(canvas)
-setup();if(s.done)scores()
+setup()
+if(new URLSearchParams(location.search).get('mode')==='daily3'){
+ menu()
+ $('daily').focus()
+}else if(s.done)scores()
